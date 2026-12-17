@@ -13,7 +13,7 @@
 
 ## 📌 Sobre o projeto
 
-O **TaskFlow** é um gerenciador de tarefas feito em **React** com **TypeScript**. Ele foi feito como **projeto de A3** na **Universidade São Judas Tadeu**, em **2025**. A proposta era partir de um protótipo visual e transformá-lo numa aplicação organizada em páginas, componentes, estado e serviços, com navegação entre páginas e comunicação com uma API REST.
+O **TaskFlow** é um gerenciador de tarefas feito em **React** com **TypeScript**. Ele foi feito como **projeto de A3** na **Universidade São Judas Tadeu**, em **2025**, de forma individual. A proposta era partir de um protótipo visual e transformá-lo numa aplicação organizada em páginas, componentes, estado e serviços, com navegação entre páginas e comunicação com uma API REST.
 
 O app tem:
 
@@ -30,44 +30,18 @@ O app tem:
 - **Modo claro e modo escuro**, com um botão no menu. Na primeira visita, o app segue o tema do sistema
 - **Layout responsivo**, com menu lateral que abre por um botão no celular
 
-> ⚠️ **Projeto do A3 de 2025, revisado em 2026.** Na versão entregue, a busca e o botão de editar não funcionavam direito, o menu sumia no celular e o app parava quando o endereço do CrudCrud expirava. Na revisão, que fiz com a ajuda do Claude, corrigi esses problemas, terminei os componentes que tinham ficado só no planejamento e publiquei o app no GitHub Pages.
+> ⚠️ **Projeto do A3 de 2025, revisado em 2026.** Na versão entregue, a busca e o botão de editar não funcionavam, o menu sumia no celular e o app parava quando o endereço do CrudCrud expirava. Na revisão, que fiz com a ajuda do Claude, corrigi esses problemas, terminei os componentes que tinham ficado só no planejamento e publiquei o app no GitHub Pages.
 
-## 🧠 Como funciona
+## 💾 Onde as tarefas ficam salvas
 
-O app foi dividido em camadas, para cada parte ter uma responsabilidade só:
+O app pode salvar as tarefas de duas formas. A escolha fica em **Configurações**.
 
-```
-Página (Hoje, Próximas...)
-  ↓  diz qual filtro usar
-TaskPage → TaskList → TaskCard
-  ↓  pede as ações (criar, editar, concluir, excluir)
-TarefasContext  (estado compartilhado entre as páginas)
-  ↓
-tarefaService
-  ├── navegador (localStorage)
-  └── API REST com Axios (CrudCrud)
-```
+| Modo | Como funciona |
+|---|---|
+| **Neste navegador** (padrão) | As tarefas ficam no `localStorage`. Funciona sem conta e sem internet. |
+| **API REST (CrudCrud)** | As tarefas vão para o [CrudCrud](https://crudcrud.com/) com `GET`, `POST`, `PUT` e `DELETE`, usando o Axios. |
 
-- As **páginas** só dizem quais tarefas mostrar. O cabeçalho, a busca, o carregamento, o erro e o estado vazio ficam num componente só, o `TaskPage`.
-- O **TarefasContext** guarda a lista de tarefas e as ações. Assim, concluir uma tarefa em "Hoje" já atualiza "Concluídas", os indicadores e os números do menu.
-- Ao concluir uma tarefa, a tela muda **na hora** e a mudança é enviada depois. Se a API falhar, a tarefa volta ao estado anterior e aparece um aviso.
-- O **tarefaService** é o único lugar que sabe onde as tarefas estão. Os componentes chamam as mesmas funções (`listar`, `criar`, `atualizar` e `excluir`) nos dois modos.
-
-### 💾 Onde as tarefas ficam salvas
-
-| Modo | Como funciona | Quando usar |
-|---|---|---|
-| **Neste navegador** | As tarefas ficam no `localStorage`. Na primeira visita, o app cria algumas tarefas de exemplo. | É o padrão. Funciona sem conta e sem internet. |
-| **API REST (CrudCrud)** | As tarefas vão para o [CrudCrud](https://crudcrud.com/) com `GET`, `POST`, `PUT` e `DELETE`, usando o Axios. | Para ver a comunicação com uma API de verdade. |
-
-O endereço do CrudCrud é gratuito, mas **expira depois de um tempo**. Por isso, ele pode ser trocado pela tela de **Configurações**, que testa o endereço antes de salvar. Se ele expirar, o app mostra o erro com um botão para abrir as configurações, em vez de parar.
-
-| Operação | Método | Recurso |
-|---|---|---|
-| Listar tarefas | `GET` | `/tarefas` |
-| Criar tarefa | `POST` | `/tarefas` |
-| Editar, concluir ou reabrir | `PUT` | `/tarefas/:id` |
-| Excluir tarefa | `DELETE` | `/tarefas/:id` |
+O endereço do CrudCrud é gratuito, mas expira depois de um tempo. Quando isso acontece, é só gerar um novo e trocar nas Configurações.
 
 ## 🛠️ Tecnologias
 
@@ -162,23 +136,13 @@ O app usa endereços com `#` (como `/#/proximas`), porque o GitHub Pages não sa
 
 ## 🔧 O que mudou na revisão
 
-Estes eram os problemas da versão entregue e o que eu fiz com cada um:
+- **Menu no celular:** o menu lateral sumia em telas pequenas e não tinha botão para abrir. Agora tem.
+- **Busca:** o campo existia, mas não filtrava nada. Agora busca por título, descrição, projeto e prioridade.
+- **Edição:** o botão de editar não fazia nada. Agora abre o formulário já preenchido.
+- **Tarefas atrasadas:** sumiam de "Hoje" e de "Próximas". Agora aparecem em "Hoje", marcadas como atrasadas.
+- **CrudCrud:** quando o endereço expirava, o app parava. Agora ele funciona salvando no navegador, e o endereço pode ser trocado nas Configurações.
 
-- **O menu sumia no celular.** Em telas menores, o menu lateral ia para fora da tela e não havia nenhum botão para abri-lo, então não dava para trocar de página. Agora tem um botão no cabeçalho, um fundo escuro que fecha o menu e o menu fecha sozinho ao escolher uma página.
-- **A busca não fazia nada.** O campo existia, mas não estava ligado a nenhum estado. Agora ele filtra a página aberta por título, descrição, projeto ou prioridade, ignorando acentos, e mostra quantos resultados encontrou.
-- **O botão de editar não funcionava.** Agora ele abre o mesmo formulário de criação, já preenchido, e salva com `PUT`.
-- **Tarefas atrasadas sumiam.** Uma tarefa pendente com prazo passado não aparecia em "Hoje" nem em "Próximas", só em "Todas". Agora ela aparece em "Hoje", marcada como atrasada.
-- **O app parava quando o CrudCrud expirava.** O endereço ficava fixo no `.env`, e o arquivo `.env` estava no repositório. Agora o app funciona sem API, salvando no navegador, e o endereço pode ser trocado pela tela de Configurações. O `.env` saiu do repositório e entrou o `.env.example`.
-- **Excluir era imediato.** Um clique errado apagava a tarefa. Agora aparece uma confirmação.
-- **Os erros ficavam presos na tela.** A mensagem de erro de uma ação só sumia quando outra ação dava certo. Agora os avisos aparecem como toasts e somem sozinhos, e o erro de carregamento tem um botão para tentar de novo.
-- **Prioridade em inglês e data sem formatação.** O card mostrava `high` e `2026-10-28`. Agora mostra "Alta", "Média" ou "Baixa" com cores, e o prazo como "Hoje", "Amanhã", "Ontem" ou "18 dez".
-- **O modal não fechava pelo teclado.** Agora ele fecha com `Esc` ou clicando fora, trava a rolagem da página e coloca o foco no primeiro campo.
-- **Componentes que ficaram só no planejamento.** O README original listava indicadores, lista de projetos, confirmação, configurações, estado vazio e avisos como "próximos passos". Todos foram feitos.
-- **Código repetido.** As quatro páginas tinham o mesmo código, só com o filtro diferente. Juntei tudo no `TaskPage`.
-- **Logo de outro site.** A logo era uma imagem carregada de um site externo. Fiz uma logo própria em SVG, que também virou o ícone da aba.
-- **Sobras do modelo do Vite.** O projeto tinha arquivos do modelo inicial que não eram usados (`App.css`, `index.css`, imagens do React e do Vite) e tarefas de exemplo que nunca apareciam. A página também se chamava "taskflow" e estava marcada como inglês. Tirei as sobras, e as tarefas de exemplo passaram a ser usadas no modo navegador.
-- **Erros no ESLint.** O `npm run lint` apontava dois erros. Agora passa sem nenhum.
-- **Não dava para ver o app sem instalar nada.** Publiquei no GitHub Pages.
+Também terminei os componentes que tinham ficado só no planejamento (indicadores, projetos, confirmação, configurações e avisos), coloquei o modo escuro e publiquei o app no GitHub Pages.
 
 ## 🤖 Uso de IA no desenvolvimento
 
