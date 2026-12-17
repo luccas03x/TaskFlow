@@ -14,7 +14,7 @@
 .settings__opcoes legend {
   margin-bottom: 10px;
   padding: 0;
-  color: #334155;
+  color: var(--color-label);
   font-size: 0.86rem;
   font-weight: 700;
 }
@@ -35,7 +35,7 @@
 }
 
 .settings__opcao--ativa {
-  border-color: #a5b4fc;
+  border-color: var(--color-focus);
   background: var(--color-primary-soft);
 }
 
@@ -64,7 +64,7 @@
 .settings__campo {
   display: grid;
   gap: 8px;
-  color: #334155;
+  color: var(--color-label);
   font-size: 0.86rem;
   font-weight: 700;
 }
@@ -79,7 +79,7 @@
   padding: 10px 12px;
   border-radius: 10px;
   background: var(--color-danger-soft);
-  color: #be123c;
+  color: var(--color-danger-text);
   font-size: 0.85rem;
   font-weight: 600;
 }

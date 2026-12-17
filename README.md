@@ -27,6 +27,7 @@ O app tem:
 - **Prazo e prioridade** destacados em cada tarefa: atrasada em vermelho, "Hoje", "Amanhã" ou a data
 - **Avisos** (toasts) quando uma tarefa é criada, salva ou excluída, ou quando algo dá errado
 - **Duas formas de salvar**: no próprio navegador ou numa API REST (CrudCrud), escolhidas em **Configurações**
+- **Modo claro e modo escuro**, com um botão no menu. Na primeira visita, o app segue o tema do sistema
 - **Layout responsivo**, com menu lateral que abre por um botão no celular
 
 > ⚠️ **Projeto do A3 de 2025, revisado em 2026.** Na versão entregue, a busca e o botão de editar não funcionavam, o menu sumia no celular e o app parava quando o endereço do CrudCrud expirava. Na revisão, que fiz com a ajuda do Claude, corrigi esses problemas, terminei os componentes que tinham ficado só no planejamento e publiquei o app no GitHub Pages.
@@ -101,9 +102,11 @@ TaskFlow/
 │   │   ├── Modal/           # base dos modais (Esc, clicar fora, foco)
 │   │   ├── EmptyState/      # tela de "nada por aqui"
 │   │   ├── Toast/           # avisos
+│   │   ├── ThemeSwitch/     # botão do modo escuro
 │   │   └── Logo/
 │   ├── pages/               # Hoje, Próximas, Todas, Concluídas, Projeto e 404
 │   ├── contexts/            # estado das tarefas e dos avisos
+│   ├── hooks/               # tema claro e escuro
 │   ├── services/            # acesso aos dados (navegador ou API)
 │   ├── data/                # tarefas de exemplo
 │   ├── utils/               # datas, busca e ordenação
@@ -182,8 +185,6 @@ Estes eram os problemas da versão entregue e o que eu fiz com cada um:
 A revisão deste projeto foi feita com a ajuda do Claude. Ele me ajudou a:
 
 - revisar o código original e encontrar os problemas listados em [O que mudou na revisão](#-o-que-mudou-na-revisão);
-- fazer a busca, a edição, o modo navegador e a tela de Configurações;
-- terminar os componentes que estavam no planejamento;
-- testar o app no computador e no celular e preparar a publicação no GitHub Pages.
+- fazer a busca, a edição, o modo navegador e a tela de Configurações.
 
-Da minha parte, eu decidi o que o app deveria fazer e como ele deveria ficar, testei, pedi os ajustes e publiquei o projeto.
+Da minha parte, eu decidi o que o app deveria fazer e como ele deveria ficar, terminei os componentes que estavam no planejamento, testei o app no computador e no celular, preparei a publicação no GitHub Pages e publiquei o projeto.

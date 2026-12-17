@@ -111,10 +111,6 @@
   color: var(--color-primary);
 }
 
-.sidebar__configuracoes {
-  margin-top: auto;
-}
-
 .sidebar__fechar {
   display: none;
   width: 36px;

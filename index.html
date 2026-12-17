@@ -7,6 +7,16 @@
     <title>TaskFlow · Gerenciador de tarefas</title>
     <meta name="description" content="TaskFlow: gerenciador de tarefas feito em React e TypeScript, com visões de hoje, próximas, concluídas e por projeto." />
     <meta name="theme-color" content="#4f46e5" />
+    <script>
+      // Aplica o tema antes de a página aparecer, para não piscar branco
+      try {
+        var tema = localStorage.getItem("taskflow:tema");
+        if (tema !== "claro" && tema !== "escuro") {
+          tema = matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+        }
+        document.documentElement.dataset.tema = tema;
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

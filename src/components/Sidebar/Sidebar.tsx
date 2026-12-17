@@ -2,6 +2,7 @@ import { CalendarDays, CircleCheckBig, Inbox, Plus, Settings, Sun, X } from "luc
 import { NavLink } from "react-router-dom";
 import { Logo } from "../Logo/Logo";
 import { ProjectList } from "../ProjectList/ProjectList";
+import { ThemeSwitch } from "../ThemeSwitch/ThemeSwitch";
 import "./Sidebar.css";
 
 const itensMenu = [
@@ -80,6 +81,7 @@ export function Sidebar({
           })}
         </nav>
         <ProjectList projetos={projetos} aoNavegar={aoFechar} />
+        <ThemeSwitch />
         <button
           className="sidebar__link sidebar__configuracoes"
           type="button"

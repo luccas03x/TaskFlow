@@ -25,6 +25,23 @@
   --color-info: #0284c7;
   --color-info-soft: #f0f9ff;
 
+  --color-label: #334155;
+  --color-meta: #64748b;
+  --color-divider: #f1f5f9;
+  --color-surface-hover: #fbfdff;
+  --color-header-bg: rgba(255, 255, 255, 0.94);
+  --color-focus: #a5b4fc;
+  --color-focus-ring: rgba(79, 70, 229, 0.08);
+  --color-skeleton: #eef2f7;
+  --color-danger-text: #be123c;
+  --color-danger-border: #fecdd3;
+  --color-warning-text: #b45309;
+  --color-info-text: #0369a1;
+  --color-toast-bg: #0f172a;
+  --color-toast-border: transparent;
+
+  color-scheme: light;
+
   --sidebar-width: 272px;
   --header-height: 64px;
 
@@ -38,4 +55,55 @@
   --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.14);
 
   --transition: 160ms ease;
+}
+
+/* ---------- Modo escuro ---------- */
+
+:root[data-tema="escuro"] {
+  --color-bg: #0b1120;
+  --color-surface: #111827;
+  --color-surface-soft: #1a2333;
+  --color-border: #243044;
+  --color-border-strong: #334155;
+
+  --color-text: #e5e9f0;
+  --color-text-soft: #a3adbd;
+  --color-text-muted: #6b778a;
+
+  --color-primary: #6d68f0;
+  --color-primary-hover: #5b55e6;
+  --color-primary-soft: rgba(109, 104, 240, 0.16);
+
+  --color-success: #34d399;
+  --color-success-soft: rgba(52, 211, 153, 0.12);
+
+  --color-warning: #fbbf24;
+  --color-warning-soft: rgba(251, 191, 36, 0.12);
+
+  --color-danger: #f43f5e;
+  --color-danger-soft: rgba(244, 63, 94, 0.12);
+
+  --color-info: #38bdf8;
+  --color-info-soft: rgba(56, 189, 248, 0.12);
+
+  --color-label: #c3cad6;
+  --color-meta: #8b96a8;
+  --color-divider: #1d2738;
+  --color-surface-hover: #151e2e;
+  --color-header-bg: rgba(11, 17, 32, 0.92);
+  --color-focus: #5b55e6;
+  --color-focus-ring: rgba(109, 104, 240, 0.22);
+  --color-skeleton: #222d40;
+  --color-danger-text: #fb7185;
+  --color-danger-border: rgba(244, 63, 94, 0.35);
+  --color-warning-text: #fbbf24;
+  --color-info-text: #7dd3fc;
+  --color-toast-bg: #1e293b;
+  --color-toast-border: #334155;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.5);
+
+  color-scheme: dark;
 }

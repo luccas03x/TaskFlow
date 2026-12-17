@@ -7,7 +7,7 @@
 }
 
 .task-card:hover {
-  background: #fbfdff;
+  background: var(--color-surface-hover);
 }
 
 .task-card__check {
@@ -96,7 +96,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 12px;
-  color: #64748b;
+  color: var(--color-meta);
   font-size: 0.76rem;
   font-weight: 650;
 }
@@ -128,7 +128,7 @@
 }
 
 .task-card__projeto:hover {
-  border-color: #a5b4fc;
+  border-color: var(--color-focus);
   color: var(--color-primary);
 }
 
@@ -139,17 +139,17 @@
 
 .task-card__prioridade--high {
   background: var(--color-danger-soft);
-  color: #be123c;
+  color: var(--color-danger-text);
 }
 
 .task-card__prioridade--medium {
   background: var(--color-warning-soft);
-  color: #b45309;
+  color: var(--color-warning-text);
 }
 
 .task-card__prioridade--low {
   background: var(--color-info-soft);
-  color: #0369a1;
+  color: var(--color-info-text);
 }
 
 .task-card--completed .task-card__content {
