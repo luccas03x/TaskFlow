@@ -1,0 +1,6 @@
+.confirm-modal__mensagem {
+  margin-bottom: 22px;
+  color: var(--color-text-soft);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}

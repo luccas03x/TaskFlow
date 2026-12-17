@@ -1,0 +1,75 @@
+.project-list {
+  display: grid;
+  min-height: 0;
+  gap: 6px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-border);
+}
+
+.project-list h2 {
+  margin: 0 0 4px;
+  padding: 0 12px;
+  color: var(--color-text-muted);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.project-list p {
+  margin: 0;
+  padding: 0 12px;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.project-list nav {
+  display: grid;
+  gap: 2px;
+  overflow-y: auto;
+}
+
+.project-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  color: var(--color-text-soft);
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: background var(--transition), color var(--transition);
+}
+
+.project-item svg {
+  flex: 0 0 auto;
+  color: var(--color-text-muted);
+}
+
+.project-item span {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-item small {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.project-item:hover {
+  background: var(--color-surface-soft);
+  color: var(--color-text);
+}
+
+.project-item--active,
+.project-item--active svg {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}

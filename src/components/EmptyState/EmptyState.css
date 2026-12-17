@@ -1,0 +1,36 @@
+.empty-state {
+  display: grid;
+  justify-items: center;
+  padding: 56px 24px;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: 22px;
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.empty-state__icone {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  margin-bottom: 16px;
+  border-radius: 18px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.empty-state h3 {
+  margin-bottom: 8px;
+  font-size: 1.02rem;
+}
+
+.empty-state p {
+  max-width: 420px;
+  margin-bottom: 0;
+  color: var(--color-text-soft);
+  line-height: 1.6;
+}
+
+.empty-state .botao {
+  margin-top: 20px;
+}

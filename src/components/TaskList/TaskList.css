@@ -1,0 +1,11 @@
+.task-list {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 22px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.task-list > .task-card + .task-card {
+  border-top: 1px solid #f1f5f9;
+}

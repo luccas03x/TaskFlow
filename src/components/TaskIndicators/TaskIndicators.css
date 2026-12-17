@@ -1,0 +1,117 @@
+.task-indicators {
+  display: grid;
+  gap: 14px;
+}
+
+.task-indicators__cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.indicator-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.indicator-card__icone {
+  display: grid;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 12px;
+}
+
+.indicator-card div {
+  display: grid;
+  min-width: 0;
+}
+
+.indicator-card strong {
+  font-size: 1.4rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.indicator-card div span {
+  overflow: hidden;
+  color: var(--color-text-soft);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.indicator-card--primaria .indicator-card__icone {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.indicator-card--perigo .indicator-card__icone {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.indicator-card--info .indicator-card__icone {
+  background: var(--color-info-soft);
+  color: var(--color-info);
+}
+
+.indicator-card--sucesso .indicator-card__icone {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.task-indicators__progresso {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--color-text-soft);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.task-indicators__progresso > span {
+  flex: 0 0 auto;
+}
+
+.task-indicators__barra {
+  flex: 1;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--color-border);
+}
+
+.task-indicators__barra span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-success);
+  transition: width 300ms ease;
+}
+
+@media (max-width: 900px) {
+  .task-indicators__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .indicator-card {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .indicator-card__icone {
+    width: 34px;
+    height: 34px;
+  }
+}
