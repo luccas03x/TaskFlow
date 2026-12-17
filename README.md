@@ -30,7 +30,7 @@ O app tem:
 - **Modo claro e modo escuro**, com um botão no menu. Na primeira visita, o app segue o tema do sistema
 - **Layout responsivo**, com menu lateral que abre por um botão no celular
 
-> ⚠️ **Projeto do A3 de 2025, revisado em 2026.** Na versão entregue, a busca e o botão de editar não funcionavam, o menu sumia no celular e o app parava quando o endereço do CrudCrud expirava. Na revisão, que fiz com a ajuda do Claude, corrigi esses problemas, terminei os componentes que tinham ficado só no planejamento e publiquei o app no GitHub Pages.
+> ⚠️ **Projeto do A3 de 2025, revisado em 2026.** Na versão entregue, a busca e o botão de editar não funcionavam direito, o menu sumia no celular e o app parava quando o endereço do CrudCrud expirava. Na revisão, que fiz com a ajuda do Claude, corrigi esses problemas, terminei os componentes que tinham ficado só no planejamento e publiquei o app no GitHub Pages.
 
 ## 💾 Onde as tarefas ficam salvas
 
@@ -123,14 +123,6 @@ Você vai precisar do [Node.js](https://nodejs.org/) 22 ou superior (ou o 20.19+
    Depois, é só acessar o endereço que aparecer no terminal (normalmente `http://localhost:5173`).
 
 Para conferir o código com o ESLint, use `npm run lint`.
-
-### Publicar no GitHub Pages
-
-1. Gere a versão publicada na pasta `docs/`:
-   ```bash
-   npm run build:pages
-   ```
-2. No GitHub, vá em **Settings > Pages** e escolha publicar a partir da branch `main`, pasta `/docs`.
 
 O app usa endereços com `#` (como `/#/proximas`), porque o GitHub Pages não sabe abrir direto uma página de um app React. Assim, dá para recarregar qualquer página sem cair num erro 404.
 
