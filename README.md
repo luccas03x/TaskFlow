@@ -32,6 +32,15 @@ O app tem:
 
 > ⚠️ **Projeto do A3 de 2025, revisado em 2026.** Na versão entregue, a busca e o botão de editar não funcionavam direito, o menu sumia no celular e o app parava quando o endereço do CrudCrud expirava. Na revisão, que fiz com a ajuda do Claude, corrigi esses problemas, terminei os componentes que tinham ficado só no planejamento e publiquei o app no GitHub Pages.
 
+## 🧩 De onde veio a ideia
+
+O TaskFlow não começou do zero. Antes dele, eu tinha feito dois projetos de lista em cursos da [Rocketseat](https://www.rocketseat.com.br/), e eles me ajudaram tanto na ideia quanto no código:
+
+- **[Goal Tracker](https://github.com/luccas03x/Goal-Tracker)** (NLW Pocket: JavaScript): um app de terminal em que você cadastra metas, marca as que já cumpriu, vê as realizadas e as abertas e apaga as que não quer mais. Dele vieram a ideia de **concluir e reabrir** itens e de separar o que já foi feito do que falta, e a lógica de trabalhar com uma lista de objetos usando `filter`, `find` e `map` e salvar tudo em JSON.
+- **[To Do List API](https://github.com/luccas03x/To-Do-List-API)** (curso de Java): uma API REST de tarefas em Java com Spring Boot. Dela veio o **formato da tarefa**, com título, descrição, prazo e prioridade, e a ideia de deixar a parte que guarda os dados separada do resto do app, com rotas para listar, criar e atualizar. No TaskFlow, isso virou a camada de serviços que conversa com a API REST.
+
+O TaskFlow é uma mistura dos dois, só que melhorada. Ele dá uma tela de verdade para as tarefas da API, traz o concluir e o apagar do Goal Tracker (que faltavam na API) e acrescenta coisas que nenhum dos dois tinha: projetos, busca, tarefas de hoje e atrasadas, indicadores de progresso, modo escuro e uso no celular.
+
 ## 💾 Onde as tarefas ficam salvas
 
 O app pode salvar as tarefas de duas formas. A escolha fica em **Configurações**.
