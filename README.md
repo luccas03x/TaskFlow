@@ -135,7 +135,9 @@ Para conferir o código com o ESLint, use `npm run lint`.
 
 O app usa endereços com `#` (como `/#/proximas`), porque o GitHub Pages não sabe abrir direto uma página de um app React. Assim, dá para recarregar qualquer página sem cair num erro 404.
 
-## 🔧 O que mudou na revisão
+## 🔧 O que eu mudei nesta revisão
+
+Revisei o projeto antes de publicar com a ajuda do **Claude**. Ele me ajudou a revisar o código inteiro, encontrar e corrigir os bugs e fazer estas mudanças em relação à versão entregue no A3:
 
 - **Menu no celular:** o menu lateral sumia em telas pequenas e não tinha botão para abrir. Agora tem.
 - **Busca:** o campo existia, mas não filtrava nada. Agora busca por título, descrição, projeto e prioridade.
@@ -144,12 +146,3 @@ O app usa endereços com `#` (como `/#/proximas`), porque o GitHub Pages não sa
 - **CrudCrud:** quando o endereço expirava, o app parava. Agora ele funciona salvando no navegador, e o endereço pode ser trocado nas Configurações.
 
 Também terminei os componentes que tinham ficado só no planejamento (indicadores, projetos, confirmação, configurações e avisos), coloquei o modo escuro e publiquei o app no GitHub Pages.
-
-## 🤖 Uso de IA no desenvolvimento
-
-A revisão deste projeto foi feita com a ajuda do Claude. Ele me ajudou a:
-
-- revisar o código original e encontrar os problemas listados em [O que mudou na revisão](#-o-que-mudou-na-revisão);
-- fazer a busca, a edição, o modo navegador e a tela de Configurações.
-
-Da minha parte, eu decidi o que o app deveria fazer e como ele deveria ficar, terminei os componentes que estavam no planejamento, testei o app no computador e no celular, preparei a publicação no GitHub Pages e publiquei o projeto.
