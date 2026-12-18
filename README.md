@@ -13,7 +13,7 @@
 
 ## 📌 Sobre o projeto
 
-O **TaskFlow** é um gerenciador de tarefas feito em **React** com **TypeScript**. Ele foi feito como **projeto de A3** na **Universidade São Judas Tadeu**, em **2025**, de forma individual. A proposta era partir de um protótipo visual e transformá-lo numa aplicação organizada em páginas, componentes, estado e serviços, com navegação entre páginas e comunicação com uma API REST.
+O **TaskFlow** é um gerenciador de tarefas feito em **React** com **TypeScript**. Ele foi feito como **projeto de A3** na **Universidade São Judas Tadeu**, em **2025**. A proposta era partir de um protótipo visual e transformá-lo numa aplicação organizada em páginas, componentes, estado e serviços, com navegação entre páginas e comunicação com uma API REST.
 
 O app tem:
 
